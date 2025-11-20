@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyle Dela Cruz - Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        :root {
+            --text-color: #e0e0e0;
+            --link-color: #00f0ff;
+            --background-color: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --accent-color: #00f0ff;
+            --secondary-accent: #ff006e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+             display: block;
+        }
+
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            height: 80px;
+            background-color: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .left a {
+            color: var(--accent-color);
+            font-size: 35px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        nav .left a:hover {
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.8);
+        }
+
+        nav .right a {
+            color: var(--text-color);
+            font-size: 20px;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        nav .right a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+
+        nav .right a:last-child {
+            color: #0a0a0a;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent));
+            padding: 8px 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        nav .right a:last-child:hover {
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        nav .right a span {
+            margin-left: 5px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 50px;
+            margin: 50px 0;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-section .text {
+            flex: 1;
+        }
+
+        .hero-section .text h2 {
+            font-size: 56px;
+            color: var(--accent-color);
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            margin-bottom: 20px;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-section .text p {
+            font-size: 18px;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-section .text .links {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero-section .text .links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: 2px solid rgba(0, 240, 255, 0.5);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .hero-section .text .links a:hover {
+            color: #0a0a0a;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent));
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(0, 240, 255, 0.4);
+        }
+
+        .hero-section .headshot {
+            flex: 0 0 400px;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1s ease;
+        }
+
+        .hero-section .headshot img {
+            width: 400px;
+            height: 400px;
+            border-radius: 30%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 60px rgba(0, 240, 255, 0.4), 0 0 100px rgba(255, 0, 110, 0.2);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-section .headshot img:hover {
+            box-shadow: 0 0 80px rgba(0, 240, 255, 0.6), 0 0 120px rgba(255, 0, 110, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-color);
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+
+        /* About Section */
+        #about {
+            background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.03), transparent);
+        }
+
+        .about-content {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content h3 {
+            font-size: 28px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .about-content p {
+            color: #999;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .skill-bar {
+            background: rgba(0, 240, 255, 0.1);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-accent));
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            transition: width 1.5s ease;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: linear-gradient(180deg, transparent, rgba(255, 0, 110, 0.03), transparent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 0, 110, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: var(--accent-color);
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 24px;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .project-content p {
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .project-tag {
+            background: rgba(0, 240, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--accent-color);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .contact-item i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        .contact-item h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .contact-item p {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 14px;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-accent));
+            color: #0a0a0a;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            color: #666;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            nav .left a {
+                font-size: 24px;
+            }
+
+            nav .right a {
+                font-size: 22px;
+            }
+
+            nav .right a:last-child {
+                color: var(--text-color);
+                background-color: transparent;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            nav .right a span {
+                display: none;
+            }
+
+            .hero-section {
+                flex-direction: column-reverse;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .hero-section .text h2 {
+                font-size: 36px;
+            }
+
+            .hero-section .text .links {
+                justify-content: center;
+            }
+
+            .hero-section .headshot {
+                flex: 0 0 300px;
+            }
+
+            .hero-section .headshot img {
+                width: 300px;
+                height: 300px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .about-content,
+            .contact-container {
+                padding: 30px 20px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="left">
+            <a href="/">Kyle Dela Cruz</a>
+        </div>
+        <div class="right">
+            <a href="https://www.facebook.com/kyle.delacruz.04" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-facebook"></i>
+                <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/kaiilllll_/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="https://www.linkedin.com/in/kyle-delacruz-9a336535a/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>LinkedIn</span>
+        
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="text">
+                <h2>Hi, I'm Kyle!</h2>
+                <p>A Computer Engineering student who enjoys building tech solutions, exploring new technologies, and continuously improving my skills. I create projects that focus on problem-solving, automation, and real-world application. This portfolio showcases the work I've built, the skills I've learned, and the projects I'm passionate about.</p>
+                
+                <div class="links">
+                    <a href="#about">
+                        <i class="fa-regular fa-user"></i>
+                        <span>About</span>
+                    </a>
+                    <a href="#skills">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Skills</span>
+                    </a>
+                    <a href="#projects">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#contact">
+                        <i class="fa-solid fa-mobile"></i>
+                        <span>Contact</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="headshot">
+                <img src="kyleee.webp" alt="Kyle Dela Cruz">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <h3>Background & Education</h3>
+                <p>I'm currently pursuing a Bachelor's degree in Computer Engineering, where I've developed a strong foundation in both hardware and software systems. My academic journey has exposed me to various aspects of technology, from circuit design to software development, giving me a comprehensive understanding of how technology works at every level.</p>
+                
+                <h3>My Passion & Interests</h3>
+                <p>I'm deeply passionate about emerging technologies, particularly in areas like embedded systems, IoT, automation, and web development. I thrive on the challenge of solving complex problems and creating innovative solutions that can make a real impact. Whether it's programming microcontrollers or building responsive websites, I approach each project with curiosity and dedication.</p>
+                
+                <h3>Beyond Technology</h3>
+                <p>When I'm not coding or working on projects, I enjoy staying updated with the latest tech trends, experimenting with new frameworks and tools, and collaborating with fellow students on innovative ideas. I believe in continuous learning and always push myself to explore new possibilities in the ever-evolving world of technology.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Python</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>C/C++</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Matlab</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML/CSS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Responsive Design</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>UI/UX Basics</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Tools & Technologies</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Git/GitHub</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Arduino/ESP32</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>VS Code</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Soft Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Problem Solving</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Team Collaboration</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Time Management</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="s2.webp" alt="Project Image" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>SCES: Smart Classroom Energy Saver: An IoT-Based Human Detection System
+Using Computer Vision for Efficient Power Management 
+</h3>
+                        <p>Developed a Smart Classroom Energy Saver system using a Raspberry Pi, camera module, and computer vision. The system detects human presence in real time and automatically controls classroom appliances, improving energy efficiency and enabling convenient remote monitoring through IoT integration.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Raspberry Pi</span>
+                            <span class="project-tag">IoT</span>
+                            <span class="project-tag">Yolov11</span>
+                            <span class="project-tag">OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="s3.webp" alt="Project Image" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>Personal Portfolio Website</h3>
+                        <p>Created a modern, responsive portfolio website using HTML and CSS to showcase my projects, skills, and achievements. Implemented dark theme design with neon accents and smooth animations for an engaging user experience.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">Responsive</span>
+                            <span class="project-tag">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="s4.webp" alt="Project Image" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>Line-Following Arduino Car</h3>
+                        <p>Built an autonomous 4-wheel Arduino car equipped with 2 IR sensors to detect and follow lines on a track. The system processes sensor input in real time to control the motors, enabling smooth navigation along predefined paths. Programmed using Arduino IDE, this project demonstrates practical applications of embedded systems, robotics, and sensor-based automation.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Arduino Uno</span>
+                            <span class="project-tag">Arduino IDE</span>
+                            <span class="project-tag">IR Sensor</span>
+                            <span class="project-tag">Hardware/Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>kyledelacruz749@gmail.com</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <p>San Rafael, Bulacan</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Contact Number</h4>
+                <p>09765730810</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
